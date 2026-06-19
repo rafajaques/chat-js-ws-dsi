@@ -207,7 +207,17 @@
   // 6. ATUALIZAR LISTA DE USUÁRIOS NA SIDEBAR
   // --------------------------------------------------------
   function atualizarListaUsuarios(usuarios) {
-
+    listaUsuarios.innerHTML = ""
+    contagemUsuarios.textContent = usuarios.length; 
+    
+    usuarios.forEach(({ username, color }) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="status-dot"></span>
+        <span style="color:${color}">${escaparHTML(username)}</span>
+      `;
+      listaUsuarios.appendChild(li);
+    });
   }
 
   // --------------------------------------------------------

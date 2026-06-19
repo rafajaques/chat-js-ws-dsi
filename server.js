@@ -147,7 +147,9 @@ wss.on("connection", (socket) => {
 // -----------------------------------------------------------
 // 5. Inicia o servidor
 // -----------------------------------------------------------
-const PORTA = process.env.PORT || 3000;
-httpServer.listen(PORTA, () => {
-  console.log(`Servidor rodando em http://localhost:${PORTA}`);
+const PORT = 3000;
+const HOST = '0.0.0.0'; 
+
+httpServer.listen(PORT, HOST, () => {
+  console.log(`Servidor rodando em http://${HOST}:${PORT}`);
 });
